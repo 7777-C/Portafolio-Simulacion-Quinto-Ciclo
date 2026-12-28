@@ -1,128 +1,159 @@
-# Simulación SIR (Java + NetLogo)
+# Simulación del Modelo Epidemiológico SIR
 
-Simulación estocástica de la propagación de una enfermedad con el modelo epidemiológico **SIR** (Susceptibles, Infectados, Recuperados), implementada en Java con arquitectura MVC. Los resultados se exportan a CSV para compararlos con una versión equivalente en NetLogo.
+**Asignatura:** Simulación  
+**Ciclo:** 5to  
+**Práctica Nro.:** 04  
+**Título:** Simulación estocástica del modelo epidemiológico SIR  
+**Autor:** Mark González  
+**Docente:** Ing. José Guamán  
+**Fecha:** [completar]
 
-## 1. Descripción del proyecto
+---
 
-**Propósito:** simular, paso a paso, cómo una enfermedad se propaga en una población y cómo evolucionan los tres grupos del modelo:
+## 1. Descripción
 
-- **S** (Susceptibles): personas que pueden contagiarse.
-- **I** (Infectados): personas que están contagiadas y pueden contagiar.
-- **R** (Recuperados): personas que ya se recuperaron y no vuelven a contagiarse.
+Aplicación de consola en **Java** que simula la propagación de una enfermedad en una población mediante el modelo **SIR**. Cada persona se representa como un individuo que puede estar en uno de tres estados:
 
-**Problema que resuelve:** permite observar cómo cambian las curvas S, I y R al variar parámetros como los infectados iniciales o la tasa de infección, y validar el resultado comparando la implementación en Java con la de NetLogo.
+| Estado | Significado |
+| --- | --- |
+| **S** (Susceptible) | Puede contagiarse. |
+| **I** (Infectado) | Puede contagiar a otros. |
+| **R** (Recuperado) | Tiene inmunidad permanente. |
 
-## 2. Tecnologías utilizadas
+La simulación es **estocástica** y avanza en pasos discretos. Al final exporta los resultados a un archivo CSV.
 
-| Herramienta | Uso |
-|---|---|
-| Java (JDK 8 o superior) | Lógica de la simulación y exportación de resultados |
-| Patrón MVC | Organización del código en modelo, vista y controlador |
-| CSV | Formato de salida de los resultados |
-| NetLogo | Modelo equivalente para la comparación visual de curvas |
+---
 
-## 3. Instalación
+## 2. Parámetros de la simulación
 
-1. Instala un **JDK 8 o superior** y verifica que esté disponible:
+| Parámetro | Valor | Descripción |
+| --- | ---: | --- |
+| `poblacionTotal` | 100 | Número de individuos. |
+| `infectadosIniciales` | 20 | Infectados en el paso 0. |
+| `beta` | 0.50 | Probabilidad de contagio por cada par infectado-susceptible y por paso. |
+| `gamma` | 0.10 | Probabilidad de que un infectado se recupere en cada paso. |
+| `pasosSimulacion` | 100 | Número de pasos simulados. |
 
-   ```bash
-   java -version
-   javac -version
-   ```
+Los parámetros se configuran en `Main.java`.
 
-2. Descarga o clona el proyecto y entra a la carpeta:
+---
 
-   ```bash
-   cd simulacion-sir
-   ```
+## 3. Funcionamiento del modelo
 
-3. Compila el código fuente (genera los `.class` en `out/`):
+En cada paso:
 
-   ```bash
-   javac -d out src/main/java/Main.java src/main/java/*/*.java
-   ```
+1. Se identifican los susceptibles e infectados que hay al inicio del paso.
+2. Cada infectado intenta contagiar a cada susceptible con probabilidad `beta`.
+3. Cada individuo que ya estaba infectado se recupera con probabilidad `gamma`.
+4. Se cuentan los individuos en cada estado.
 
-No se necesitan librerías externas ni gestor de dependencias.
+Quien se contagia en un paso no puede contagiar ni recuperarse hasta el siguiente. La población se mantiene constante:
 
-## 4. Uso
+```text
+S + I + R = 100
+```
 
-Ejecuta la simulación desde la carpeta `simulacion-sir`:
+Como cada susceptible se expone a todos los infectados, su probabilidad de contagiarse en un paso es:
+
+```text
+P(contagio) = 1 - (1 - beta)^I
+```
+
+---
+
+## 4. Arquitectura del proyecto
+
+Se aplica el patrón **Modelo - Vista - Controlador (MVC)**.
+
+| Componente | Clases | Responsabilidad |
+| --- | --- | --- |
+| **Modelo** | `ModeloSIR`, `Individuo`, `Estado`, `Resultado` | Lógica de contagio, recuperación y conteo. |
+| **Vista** | `VistaConsola` | Muestra el avance en consola. |
+| **Controlador** | `ControladorSimulacion` | Ejecuta los pasos y guarda el CSV. |
+
+---
+
+## 5. Estructura del proyecto
+
+```text
+Practica_N.4/
+├── src/
+│   └── main/
+│       └── java/
+│           ├── controller/
+│           │   └── ControladorSimulacion.java
+│           ├── model/
+│           │   ├── Estado.java
+│           │   ├── Individuo.java
+│           │   ├── ModeloSIR.java
+│           │   └── Resultado.java
+│           ├── view/
+│           │   └── VistaConsola.java
+│           └── Main.java
+├── out/
+├── resultados_java.csv
+└── README.md
+```
+
+---
+
+## 6. Cómo ejecutar el proyecto
+
+Se requiere un **JDK** (Java Development Kit). Desde la carpeta del proyecto:
 
 ```bash
+javac -encoding UTF-8 -d out -sourcepath src/main/java src/main/java/Main.java
 java -cp out Main
 ```
 
-Al terminar, se muestra el progreso en consola y se crea el archivo **`resultados_java.csv`** en la carpeta desde la que ejecutaste el comando.
+---
 
-Formato del CSV (un registro por paso, del 0 al 100):
+## 7. Salida esperada
 
-```csv
+La consola muestra los valores de `S`, `I` y `R` en cada paso, del 0 al 100. Además, se genera el archivo `resultados_java.csv` en la carpeta desde la que se ejecuta el programa, con este formato:
+
+```text
 tiempo,susceptibles,infectados,recuperados
-0,95,5,0
-1,...
+0,80,20,0
+1,0,99,1
+2,0,88,12
 ```
 
-## 5. Configuración
+---
 
-Los parámetros del escenario se cambian en `src/main/java/Main.java`:
+## 8. Resultados
 
-```java
-int poblacionTotal = 100;
-int infectadosIniciales = 5;   // Infectados iniciales
-double beta = 0.30;            // Tasa de infección
-double gamma = 0.10;           // Tasa de recuperación
-int pasosSimulacion = 100;
-```
+Los siguientes datos corresponden a una ejecución registrada en `resultados_java.csv`:
 
-> **Importante:** después de modificar los valores hay que **volver a compilar** (paso 3 de Instalación). De lo contrario se seguirá ejecutando con los `.class` anteriores.
+| Paso | Susceptibles | Infectados | Recuperados |
+| ---: | ---: | ---: | ---: |
+| 0 | 80 | 20 | 0 |
+| 1 | 0 | 99 | 1 |
+| 5 | 0 | 63 | 37 |
+| 10 | 0 | 37 | 63 |
+| 20 | 0 | 15 | 85 |
+| 30 | 0 | 7 | 93 |
+| 40 | 0 | 1 | 99 |
+| 66 | 0 | 0 | 100 |
 
-### Cómo interpretar `beta`
+### Interpretación
 
-En `ModeloSIR`, `beta` se evalúa **por cada pareja infectado-susceptible** en cada paso. Por eso, la probabilidad real de que un susceptible se contagie es `1 - (1 - beta)^I`, donde `I` es el número de infectados.
+* El pico de infectados ocurre en el **paso 1**, con 99 personas.
+* Todos los susceptibles se contagian en el primer paso: con 20 infectados y `beta = 0.50`, la probabilidad de no contagiarse es casi nula.
+* Después solo hay recuperaciones, por lo que los infectados disminuyen.
+* La epidemia termina en el **paso 66**, con los 100 individuos recuperados.
 
-| Escenario | Parámetros | Comportamiento esperado |
-|---|---|---|
-| Base | `I0 = 5`, `beta = 0.30`, `gamma = 0.10` | Brote muy rápido, pico en los primeros pasos |
-| Brote extremo | `I0 = 20`, `beta = 0.50`, `gamma = 0.10` | Casi toda la población se infecta en el paso 1 |
-| Curva gradual | `I0 = 2`, `beta = 0.002`, `gamma = 0.10` | Crecimiento progresivo con pico visible hacia el paso 20-30 |
+Al no usar una semilla fija, los valores pueden variar entre ejecuciones.
 
-Con `beta` menor a ~0.001 (población de 100) el brote se apaga sin propagarse.
+---
 
-## 6. Estructura del proyecto
+## 9. Declaración de uso de Inteligencia Artificial
 
-```
-simulacion-sir/
-├── src/main/java/
-│   ├── Main.java                         # Punto de entrada y parámetros
-│   ├── controller/
-│   │   └── ControladorSimulacion.java    # Coordina la simulación y guarda el CSV
-│   ├── model/
-│   │   ├── ModeloSIR.java                # Lógica de contagio y recuperación
-│   │   ├── Individuo.java                # Persona con su estado
-│   │   ├── Estado.java                   # SUSCEPTIBLE, INFECTADO, RECUPERADO
-│   │   └── Resultado.java                # Conteo S/I/R de un paso (fila del CSV)
-│   └── view/
-│       └── VistaConsola.java             # Mensajes en consola
-├── out/                                  # Clases compiladas (.class)
-├── capturas/                             # Capturas de pantalla
-└── informe/                              # Informe del trabajo
-```
+[Completar: si se usó IA, con qué herramienta, para qué y con qué prompts.]
 
-## 7. Información adicional
+---
 
-### Funcionamiento del modelo
+## 10. Referencias
 
-En cada paso (tick) se evalúa a todos los individuos según el estado del paso anterior:
-
-1. **Contagio:** cada susceptible puede infectarse con probabilidad `beta` frente a cada infectado.
-2. **Recuperación:** cada infectado se recupera con probabilidad `gamma`.
-
-Como el modelo es **estocástico**, los resultados varían ligeramente en cada ejecución, aunque la forma general de las curvas se mantiene.
-
-### Comparación con NetLogo
-
-El archivo `resultados_java.csv` se carga en el modelo de NetLogo (botón **Cargar Java**) para graficar y comparar las curvas de susceptibles, infectados y recuperados contra la simulación nativa de NetLogo. Para que la comparación sea válida, los parámetros deben ser **los mismos en ambos programas**.
-
-### Licencia
-
-Proyecto académico. Define aquí la licencia que corresponda.
+* Material de clase de la asignatura **Simulación**.
+* Oracle. *Java Platform, Standard Edition Documentation*.
