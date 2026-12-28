@@ -6,90 +6,54 @@
 **Título:** Generación de números pseudoaleatorios mediante LCG  
 **Autor:** Mark González  
 **Docente:** Ing. José Guamán  
+**Fecha:** [completar]
 
 ---
 
-## 1. Descripción
+## 1. Descripción del proyecto
 
-Este proyecto implementa un **Generador Congruencial Lineal (LCG)** en **Java** y **Python** para producir números pseudoaleatorios mediante la recurrencia:
+Aplicación de consola que implementa un **Generador Congruencial Lineal (LCG)** en **Java** y **Python**.
 
-$$
-X_{n+1} = (aX_n + c) \bmod m
-$$
+**Propósito:** generar, mostrar y analizar secuencias de números pseudoaleatorios.
 
-Cada valor se normaliza al intervalo [0, 1):
+**Problema que resuelve:** las simulaciones necesitan números aleatorios que se puedan reproducir. Con la misma semilla, este generador produce siempre la misma secuencia.
 
 $$
-U_n = \frac{X_n}{m}
+X_{n+1} = (aX_n + c) \bmod m \qquad U_n = \frac{X_n}{m}
 $$
 
 ---
 
-## 2. Parámetros
+## 2. Tecnologías utilizadas
 
-| Parámetro | Valor | Descripción |
-| --- | ---: | --- |
-| `a` | 1664525 | Multiplicador |
-| `c` | 1013904223 | Incremento |
-| `m` | 4294967296 (2³²) | Módulo |
-| `X₀` | 12345 | Semilla |
-| `n` | 10000 | Cantidad de números generados |
+| Tecnología | Uso |
+| --- | --- |
+| **Java** (JDK 11 o superior) | Versión con exportación a CSV |
+| **Python 3** | Versión con gráfica |
+| **Matplotlib** 3.5 o superior | Gráfica de la secuencia |
+| **MVC** | Patrón de arquitectura |
 
-Con estos parámetros el generador tiene **periodo completo** (2³²), porque cumple las condiciones de Hull-Dobell: `c` y `m` son coprimos, y `a − 1` es divisible para 4.
-
----
-
-## 3. Arquitectura del proyecto
-
-El proyecto se organiza con el patrón **Modelo - Vista - Controlador (MVC)**.
-
-| Componente | Java | Python | Responsabilidad |
-| --- | --- | --- | --- |
-| **Modelo** | `LcgModel` | `LCGModel` | Genera y normaliza la secuencia. |
-| **Vista** | `LcgView` | `LCGView` | Muestra la tabla; exporta CSV (Java) o grafica (Python). |
-| **Controlador** | `LcgController` | `LCGController` | Coordina modelo y vista. |
-
-En la versión Java, `Main` usa directamente el modelo y la vista.
+No usa base de datos, servicios externos ni credenciales.
 
 ---
 
-## 4. Estructura del proyecto
+## 3. Instalación
 
-```text
-Practica_N.5/
-├── lcg_project_java/
-│   └── src/
-│       ├── ecu/edu/unl/lcg/
-│       │   ├── controller/LcgController.java
-│       │   ├── model/LcgModel.java
-│       │   ├── view/LcgView.java
-│       │   └── Main.java
-│       └── datos_java.csv
-├── lcg_project_python/
-│   ├── controllers/lcg_controller.py
-│   ├── models/lcg_model.py
-│   ├── views/lcg_view.py
-│   ├── config.py
-│   ├── main.py
-│   └── grafica_lcg.png
-└── Readme/
-    ├── README.md
-    └── requirements.txt
+Se necesita un JDK, Python 3 y pip. Desde la carpeta del proyecto:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install "matplotlib>=3.5.0"
 ```
 
----
-
-## 5. Tecnologías utilizadas
-
-* **Java** (JDK 11 o superior)
-* **Python 3**
-* **Matplotlib** 3.5 o superior
+La versión Java no requiere dependencias externas.
 
 ---
 
-## 6. Cómo ejecutar el proyecto
+## 4. Uso
 
-### 6.1 Java
+### Java
 
 ```bash
 cd lcg_project_java/src
@@ -99,33 +63,90 @@ java ecu.edu.unl.lcg.Main
 
 Muestra los primeros 20 valores y genera `datos_java.csv` con los 10000.
 
-### 6.2 Python
+### Python
 
 ```bash
 cd lcg_project_python
-pip install "matplotlib>=3.5.0"
 python main.py
 ```
 
-Muestra los primeros 20 valores y guarda `grafica_lcg.png` con los primeros 200.
+Muestra los primeros 20 valores, guarda `grafica_lcg.png` y abre la gráfica con los primeros 200.
 
----
-
-## 7. Resultados
-
-### Primeros valores
+### Ejemplo de salida
 
 | i | Xᵢ | Uᵢ |
 | ---: | ---: | ---: |
 | 1 | 87628868 | 0.02040269 |
 | 2 | 71072467 | 0.01654785 |
 | 3 | 2332836374 | 0.54315579 |
-| 4 | 2726892157 | 0.63490406 |
-| 5 | 3908547000 | 0.91002951 |
 
-Los 10000 valores enteros de Java y Python coinciden.
+---
 
-### Análisis estadístico (10000 valores)
+## 5. Configuración
+
+| Parámetro | Valor | Descripción |
+| --- | ---: | --- |
+| `a` | 1664525 | Multiplicador |
+| `c` | 1013904223 | Incremento |
+| `m` | 4294967296 (2³²) | Módulo |
+| `seed` | 12345 | Semilla inicial |
+| Muestras | 10000 | Números generados |
+| Vista previa | 20 | Filas mostradas en consola |
+
+La semilla y las cantidades se cambian en `Main.java` o `main.py`; las constantes `a`, `c` y `m`, en `LcgModel.java` o `lcg_model.py`. No se requieren variables de entorno.
+
+---
+
+## 6. Estructura del proyecto
+
+```text
+Practica_N.5/
+├── lcg_project_java/
+│   └── src/
+│       ├── ecu/edu/unl/lcg/
+│       │   ├── controller/    # Coordina modelo y vista
+│       │   ├── model/         # Lógica del LCG
+│       │   ├── view/          # Tabla y exportación CSV
+│       │   └── Main.java      # Punto de entrada
+│       └── datos_java.csv
+├── lcg_project_python/
+│   ├── controllers/           # Coordina modelo y vista
+│   ├── models/                # Lógica del LCG
+│   ├── views/                 # Tabla y gráfica
+│   ├── config.py              # Constantes de referencia
+│   ├── main.py                # Punto de entrada
+│   └── grafica_lcg.png
+└── README.md
+```
+
+---
+
+## 7. Información adicional
+
+### Funcionalidades
+
+* Generación y normalización de números pseudoaleatorios.
+* Tabla en consola.
+* Exportación a CSV (Java).
+* Gráfica de la secuencia (Python).
+
+### Capturas
+
+![Secuencia generada por el LCG](lcg_project_python/grafica_lcg.png)
+
+### API interna
+
+El proyecto no expone una API web. Sus métodos principales son:
+
+| Java | Python | Función |
+| --- | --- | --- |
+| `generateSequence` | `generate_sequence` | Genera los números |
+| `reset` | `reset` | Reinicia la semilla |
+| `printTable` | `print_table` | Muestra la tabla |
+| `exportToCSV` | No aplica | Guarda el CSV |
+| No aplica | `plot_sequence` | Genera la gráfica |
+
+### Resultados
 
 | Medida | Obtenido | Esperado |
 | --- | ---: | ---: |
@@ -133,26 +154,24 @@ Los 10000 valores enteros de Java y Python coinciden.
 | Varianza | 0.0830 | 0.0833 |
 | Chi-cuadrado (10 intervalos) | 14.16 | menor que 16.92 |
 
-### Interpretación
+Los enteros generados en Java y Python coinciden. Con un nivel de significancia de 0.05, la prueba de chi-cuadrado no rechaza la uniformidad.
 
-La media y la varianza son cercanas a las de una distribución uniforme. La prueba de chi-cuadrado, con 9 grados de libertad y un nivel de significancia de 0.05, no rechaza la hipótesis de uniformidad. Esta prueba no evalúa por sí sola la independencia de los valores.
+### Contribuciones
 
----
+1. Haz un fork del repositorio.
+2. Crea una rama `feature/nombre-del-cambio`.
+3. Envía un Pull Request a `main`.
 
-## 8. Declaración de uso de Inteligencia Artificial
+### Licencia
 
-Se utilizó Inteligencia Artificial **únicamente para cosas puntuales**, como apoyo de consulta:
+Proyecto con fines académicos. No tiene una licencia de código abierto definida.
 
-* Aclarar dudas sobre el método congruencial lineal.
-* Consultar detalles de sintaxis en Java y Python.
-* Apoyar en la redacción de la documentación y el análisis de resultados.
+### Enlaces relacionados
 
-La Inteligencia Artificial fue una herramienta de apoyo y no sustituyó el trabajo propio. El autor revisó el proyecto y comprende su funcionamiento.
+* [Documentación de Python](https://docs.python.org/3/)
+* [Documentación de Matplotlib](https://matplotlib.org/stable/)
+* [Documentación de Java](https://docs.oracle.com/en/java/)
 
----
+### Declaración de uso de Inteligencia Artificial
 
-## 9. Referencias
-
-* Material de clase de la asignatura **Simulación**.
-* Press, W. H. et al. *Numerical Recipes: The Art of Scientific Computing*.
-* Matplotlib Development Team. *Matplotlib Documentation*.
+Se utilizó Inteligencia Artificial **únicamente para cosas puntuales**, como apoyo para aclarar dudas sobre el método, consultar sintaxis y ayuda en la redaccion en la documentación y el análisis de resultados. El trabajo fue revisado por mi persona.
