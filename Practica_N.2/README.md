@@ -243,8 +243,7 @@ Durante el desarrollo de esta práctica se utilizó **inteligencia artificial co
 
 **No se utilizó la IA** para generar el proyecto completo, la arquitectura MVC, los algoritmos
 de simulación ni la lógica interna de cada modelo. Todo el diseño, la organización de carpetas,
-la implementación de las ecuaciones y las decisiones técnicas fueron realizados por el autor
-de esta práctica.
+la implementación de las ecuaciones y las decisiones técnicas fueron realizados por mi persona.
 
 El uso de esta herramienta se declara bajo el principio de **transparencia y honestidad**
 **académica** establecido en el resultado de aprendizaje de la unidad.
