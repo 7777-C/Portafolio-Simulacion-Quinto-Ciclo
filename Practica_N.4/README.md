@@ -135,15 +135,6 @@ El proyecto no expone una API web. Sus métodos principales son:
 
 En esta ejecución el pico es de 99 infectados en el paso 1, y desde el paso 66 ya no quedan infectados. Los valores varían entre ejecuciones porque no se usa una semilla fija.
 
-### Contribuciones
-
-1. Haz un fork del repositorio.
-2. Crea una rama `feature/nombre-del-cambio`.
-3. Envía un Pull Request a `main`.
-
-### Licencia
-
-Proyecto con fines académicos. No tiene una licencia de código abierto definida.
 
 ### Enlaces relacionados
 
