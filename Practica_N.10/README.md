@@ -1,4 +1,4 @@
-# Práctica 10: Análisis y generación computacional de distribuciones de probabilidad
+# Análisis y generación computacional de distribuciones de probabilidad
 
 Implementación en **Python** de la generación de variables aleatorias de nueve
 distribuciones de probabilidad, con semilla fija, arquitectura por capas y el
