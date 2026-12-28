@@ -4,9 +4,8 @@
 **Ciclo:** 5to  
 **Práctica Nro.:** 03  
 **Título:** Simulación de un sistema de colas M/M/1  
-**Autores:** Mark González, Richard, Santiago, Martina  
+**Autores:** Mark, Richard, Santiago, Martina  
 **Docente:** Ing. José Guamán  
-**Fecha:** [completar]
 
 ---
 
