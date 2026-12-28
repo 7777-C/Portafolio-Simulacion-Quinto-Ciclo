@@ -3,7 +3,7 @@
 Este proyecto implementa un **modelo matemático** para estimar la posibilidad de lluvia a lo largo de 24 horas, aplicando la fórmula:
 
 $$
-I = 0.5H + 0.3N + 0.2T_f
+I = 0.5H + 0.3N + 0.2Tf
 $$
 
 Donde:
