@@ -5,8 +5,7 @@
 **Práctica Nro.:** 06  
 **Título:** Validación estadística de números pseudoaleatorios (LCG, Chi-cuadrado y KS)  
 **Autor:** Mark González  
-**Docente:** Ing. José Guamán  
-**Fecha:** [completar]
+**Docente:** Ing. José Guamán 
 
 ---
 
