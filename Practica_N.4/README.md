@@ -5,8 +5,7 @@
 **Práctica Nro.:** 04  
 **Título:** Simulación estocástica del modelo epidemiológico SIR  
 **Autor:** Mark González  
-**Docente:** Ing. José Guamán  
-**Fecha:** [completar]
+**Docente:** Ing. José Guamán
 
 ---
 
@@ -149,9 +148,13 @@ Al no usar una semilla fija, los valores pueden variar entre ejecuciones.
 
 ## 9. Declaración de uso de Inteligencia Artificial
 
-[Completar: si se usó IA, con qué herramienta, para qué y con qué prompts.]
+Se utilizó Inteligencia Artificial **únicamente para cosas puntuales**, como apoyo de consulta durante el desarrollo del proyecto:
 
----
+* Aclarar dudas sobre el modelo epidemiológico **SIR**.
+* Consultar detalles de sintaxis en **Java**.
+* Apoyar en la redacción de la documentación.
+
+La Inteligencia Artificial fue una herramienta de apoyo y no sustituyó el trabajo propio. El diseño, la implementación, las pruebas y la interpretación de los resultados fueron revisados por el autor, quien comprende el funcionamiento del proyecto.
 
 ## 10. Referencias
 
