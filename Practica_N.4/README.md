@@ -142,4 +142,4 @@ En esta ejecución el pico es de 99 infectados en el paso 1, y desde el paso 66 
 
 ### Declaración de uso de Inteligencia Artificial
 
-Se utilizó Inteligencia Artificial **únicamente para cosas puntuales**, como apoyo para aclarar dudas sobre el modelo SIR, consultar sintaxis de Java y redactar la documentación. El trabajo fue revisado por el autor, quien comprende su funcionamiento.
+Se utilizó Inteligencia Artificial **únicamente para cosas puntuales**, como apoyo para aclarar dudas sobre el modelo SIR, consultar sintaxis de Java y ayuda en la redaccion en la documentación. El trabajo fue revisado por el autor, quien comprende su funcionamiento.
