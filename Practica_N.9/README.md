@@ -112,16 +112,6 @@ Practica_N.9/
 * Comparación con la eficiencia teórica.
 * Gráficas de dispersión e histogramas.
 
-### Capturas
-
-![Puntos aceptados y rechazados para 2x](capturas/dispersion_2x.png)
-
-![Histograma para 2x](capturas/histograma_2x.png)
-
-![Puntos aceptados y rechazados para 3x²](capturas/dispersion_3x2.png)
-
-![Histograma para 3x²](capturas/histograma_3x2.png)
-
 ### API interna
 
 El proyecto no expone una API web. Sus métodos principales son:
