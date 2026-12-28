@@ -108,14 +108,6 @@ Practica_N.8/
 * Comparación entre valores experimentales y teóricos.
 * Gráficas de las distribuciones.
 
-### Capturas
-
-![Distribución uniforme](capturas/uniforme.png)
-
-![Comparación empírica y teórica](capturas/comparacion_teorica.png)
-
-![Comparación de tasas](capturas/comparacion_lambdas.png)
-
 ### API interna
 
 El proyecto no expone una API web. Sus métodos principales son:
