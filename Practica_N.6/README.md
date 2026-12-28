@@ -195,4 +195,4 @@ Proyecto con fines académicos. No tiene una licencia de código abierto definid
 
 ### Declaración de uso de Inteligencia Artificial
 
-Se utilizó Inteligencia Artificial **únicamente para cosas puntuales**, como apoyo para aclarar dudas sobre las pruebas estadísticas, consultar sintaxis y ayuda en la redaccion de la documentación y la interpretación de resultados. El trabajo fue revisado por el autor, quien comprende su funcionamiento.
+Se utilizó Inteligencia Artificial **únicamente para cosas puntuales**, como apoyo para aclarar dudas sobre las pruebas estadísticas, consultar sintaxis y ayuda en la redaccion de la documentación y la interpretación de resultados. El trabajo fue revisado por mi persona.
