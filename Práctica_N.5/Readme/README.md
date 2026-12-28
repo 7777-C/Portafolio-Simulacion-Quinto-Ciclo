@@ -1,104 +1,158 @@
-# Generador Congruencial Lineal (LCG) - Arquitectura MVC
+# Generador Congruencial Lineal (LCG)
 
-## 1. Descripción del proyecto
-### Propósito
-Este proyecto implementa el **Generador Congruencial Lineal (LCG)** para la generación de números pseudoaleatorios, estructurado bajo el patrón de diseño **Modelo-Vista-Controlador (MVC)** tanto en **Java** como en **Python**.
-
-### Problema Resuelto
-Permite la simulación, análisis tabular y visualización gráfica de secuencias pseudoaleatorias mediante la formulación matemática:
-$$X_{n+1} = (a \cdot X_n + c) \pmod m$$
-Garantizando el manejo correcto de desbordamientos de enteros (overflow) y la normalización de datos al intervalo $[0, 1)$.
+**Asignatura:** Simulación  
+**Ciclo:** 5to  
+**Práctica Nro.:** 05  
+**Título:** Generación de números pseudoaleatorios mediante LCG  
+**Autor:** Mark González  
+**Docente:** Ing. José Guamán  
 
 ---
 
-## 2. Tecnologías utilizadas
-* **Lenguajes de Programación:** Java (JDK 11+) y Python 3.11+.
-* **Librerías de Python:** `matplotlib` (para generación de gráficos).
-* **Entorno de Ejecución:** Terminal / PowerShell / Command Prompt.
-* **Patrón de Arquitectura:** Model-View-Controller (MVC).
+## 1. Descripción
+
+Este proyecto implementa un **Generador Congruencial Lineal (LCG)** en **Java** y **Python** para producir números pseudoaleatorios mediante la recurrencia:
+
+$$
+X_{n+1} = (aX_n + c) \bmod m
+$$
+
+Cada valor se normaliza al intervalo [0, 1):
+
+$$
+U_n = \frac{X_n}{m}
+$$
 
 ---
 
-## 3. Instalación
-Para preparar el entorno de trabajo y ejecutar el proyecto, sigue los siguientes pasos:
+## 2. Parámetros
 
-### Prerrequisitos
-* Tener instalado Java JDK 11 o superior.
-* Tener instalado Python 3.8 o superior.
+| Parámetro | Valor | Descripción |
+| --- | ---: | --- |
+| `a` | 1664525 | Multiplicador |
+| `c` | 1013904223 | Incremento |
+| `m` | 4294967296 (2³²) | Módulo |
+| `X₀` | 12345 | Semilla |
+| `n` | 10000 | Cantidad de números generados |
 
-### Instalación de dependencias en Python
-Abre la terminal en la raíz del proyecto y ejecuta:
+Con estos parámetros el generador tiene **periodo completo** (2³²), porque cumple las condiciones de Hull-Dobell: `c` y `m` son coprimos, y `a − 1` es divisible para 4.
+
+---
+
+## 3. Arquitectura del proyecto
+
+El proyecto se organiza con el patrón **Modelo - Vista - Controlador (MVC)**.
+
+| Componente | Java | Python | Responsabilidad |
+| --- | --- | --- | --- |
+| **Modelo** | `LcgModel` | `LCGModel` | Genera y normaliza la secuencia. |
+| **Vista** | `LcgView` | `LCGView` | Muestra la tabla; exporta CSV (Java) o grafica (Python). |
+| **Controlador** | `LcgController` | `LCGController` | Coordina modelo y vista. |
+
+En la versión Java, `Main` usa directamente el modelo y la vista.
+
+---
+
+## 4. Estructura del proyecto
+
+```text
+Practica_N.5/
+├── lcg_project_java/
+│   └── src/
+│       ├── ecu/edu/unl/lcg/
+│       │   ├── controller/LcgController.java
+│       │   ├── model/LcgModel.java
+│       │   ├── view/LcgView.java
+│       │   └── Main.java
+│       └── datos_java.csv
+├── lcg_project_python/
+│   ├── controllers/lcg_controller.py
+│   ├── models/lcg_model.py
+│   ├── views/lcg_view.py
+│   ├── config.py
+│   ├── main.py
+│   └── grafica_lcg.png
+└── Readme/
+    ├── README.md
+    └── requirements.txt
+```
+
+---
+
+## 5. Tecnologías utilizadas
+
+* **Java** (JDK 11 o superior)
+* **Python 3**
+* **Matplotlib** 3.5 o superior
+
+---
+
+## 6. Cómo ejecutar el proyecto
+
+### 6.1 Java
+
+```bash
+cd lcg_project_java/src
+javac -encoding UTF-8 ecu/edu/unl/lcg/Main.java
+java ecu.edu.unl.lcg.Main
+```
+
+Muestra los primeros 20 valores y genera `datos_java.csv` con los 10000.
+
+### 6.2 Python
 
 ```bash
 cd lcg_project_python
-pip install -r requirements.txt
+pip install "matplotlib>=3.5.0"
+python main.py
 ```
 
----
-
-## 4. Uso y Ejecución
-
-### Ejecución del módulo en Java
-1. Abre la terminal y navega hasta la carpeta `src` del proyecto Java:
-   ```powershell
-   cd lcg_project_java\src
-   ```
-2. Compila las clases:
-   ```powershell
-   javac ecu\edu\unl\lcg\Main.java ecu\edu\unl\lcg\model\LcgModel.java ecu\edu\unl\lcg\view\LcgView.java ecu\edu\unl\lcg\controller\LcgController.java
-   ```
-3. Ejecuta el programa:
-   ```powershell
-   java ecu.edu.unl.lcg.Main
-   ```
-
-### Ejecución del módulo en Python
-1. Navega a la carpeta de Python desde la terminal:
-   ```powershell
-   cd lcg_project_python
-   ```
-2. Ejecuta el script principal:
-   ```powershell
-   python main.py
-   ```
+Muestra los primeros 20 valores y guarda `grafica_lcg.png` con los primeros 200.
 
 ---
 
-## 5. Configuración
-Los parámetros predeterminados de la fórmula LCG están definidos en los modelos de ambos lenguajes según el estándar de Knuth:
-* **Multiplicador ($a$):** $1\,664\,525$
-* **Incremento ($c$):** $1\,013\,904\,223$
-* **Módulo ($m$):** $2^{32} = 4\,294\,967\,296$
-* **Semilla inicial ($X_0$):** $12\,345$
+## 7. Resultados
 
-Para modificar la semilla o la cantidad de iteraciones, ajusta la instancia de instanciación del modelo dentro de los archivos `Main.java` o `main.py`.
+### Primeros valores
 
----
+| i | Xᵢ | Uᵢ |
+| ---: | ---: | ---: |
+| 1 | 87628868 | 0.02040269 |
+| 2 | 71072467 | 0.01654785 |
+| 3 | 2332836374 | 0.54315579 |
+| 4 | 2726892157 | 0.63490406 |
+| 5 | 3908547000 | 0.91002951 |
 
-## 6. Estructura del proyecto
+Los 10000 valores enteros de Java y Python coinciden.
 
-```text
-proyecto_lcg_mvc/
-│
-├── lcg_project_java/                # Módulo Java
-│   └── src/
-│       └── ecu/edu/unl/lcg/
-│           ├── model/              # LcgModel.java (Lógica matemática LCG)
-│           ├── view/               # LcgView.java (Formateo de tablas en consola)
-│           ├── controller/         # LcgController.java (Coordinador)
-│           └── Main.java           # Punto de entrada
-│
-└── lcg_project_python/              # Módulo Python
-    ├── models/                      # lcg_model.py (Lógica LCG)
-    ├── views/                       # lcg_view.py (Visualización con matplotlib)
-    ├── controllers/                 # lcg_controller.py (Coordinador)
-    ├── config.py                    # Constantes globales
-    ├── main.py                      # Punto de entrada
-    └── requirements.txt             # Archivo de dependencias
-```
+### Análisis estadístico (10000 valores)
+
+| Medida | Obtenido | Esperado |
+| --- | ---: | ---: |
+| Media | 0.4988 | 0.5000 |
+| Varianza | 0.0830 | 0.0833 |
+| Chi-cuadrado (10 intervalos) | 14.16 | menor que 16.92 |
+
+### Interpretación
+
+La media y la varianza son cercanas a las de una distribución uniforme. La prueba de chi-cuadrado, con 9 grados de libertad y un nivel de significancia de 0.05, no rechaza la hipótesis de uniformidad. Esta prueba no evalúa por sí sola la independencia de los valores.
 
 ---
 
-## 7. Información adicional
-* **Exportación de Gráficas:** La ejecución en Python genera y guarda automáticamente la imagen `grafica_lcg.png` en la carpeta `lcg_project_python/`.
-* **Validación de Resultados:** Ambos módulos aplican precisión flotante estricta para garantizar que el valor normalizado $U_i = \frac{X_i}{m}$ se mantenga idéntico en las ejecuciones de Java y Python.
+## 8. Declaración de uso de Inteligencia Artificial
+
+Se utilizó Inteligencia Artificial **únicamente para cosas puntuales**, como apoyo de consulta:
+
+* Aclarar dudas sobre el método congruencial lineal.
+* Consultar detalles de sintaxis en Java y Python.
+* Apoyar en la redacción de la documentación y el análisis de resultados.
+
+La Inteligencia Artificial fue una herramienta de apoyo y no sustituyó el trabajo propio. El autor revisó el proyecto y comprende su funcionamiento.
+
+---
+
+## 9. Referencias
+
+* Material de clase de la asignatura **Simulación**.
+* Press, W. H. et al. *Numerical Recipes: The Art of Scientific Computing*.
+* Matplotlib Development Team. *Matplotlib Documentation*.
