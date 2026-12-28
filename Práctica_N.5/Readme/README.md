@@ -5,8 +5,7 @@
 **Práctica Nro.:** 05  
 **Título:** Generación de números pseudoaleatorios mediante LCG  
 **Autor:** Mark González  
-**Docente:** Ing. José Guamán  
-**Fecha:** [completar]
+**Docente:** Ing. José Guamán
 
 ---
 
