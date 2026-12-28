@@ -1,94 +1,163 @@
-#  Simulación: Método de la Transformada Inversa (Arquitectura MVC)
+# Simulación: Método de la Transformada Inversa
+
+**Asignatura:** Simulación  
+**Ciclo:** 5to  
+**Carrera:** Computación, Universidad Nacional de Loja  
+**Práctica Nro.:** 08  
+**Título:** Generación de variables aleatorias mediante la Transformada Inversa  
+**Autor:** Mark González  
+**Docente:** Ing. José O. Guamán Q.  
+
+---
 
 ## 1. Descripción del proyecto
-Este proyecto implementa computacionalmente el **Método de la Transformada Inversa** para la generación de variables aleatorias continuas (Uniformes y Exponenciales), desarrollado como parte de la **Práctica Nro. 08** de la asignatura de Simulación (Carrera de Computación - Universidad Nacional de Loja).
 
-* **Propósito:** Simular muestras de $N = 10,000$ variables aleatorias a partir de números pseudoaleatorios uniformes $U(0,1)$ y validar su comportamiento estadístico frente a modelos matemáticos teóricos.
-* **Problema resuelto:** Permite modelar tiempos de espera entre eventos independientes con tasas de ocurrencia variables ($\lambda$), automatizando el cálculo de errores porcentuales (media y varianza) y generando visualizaciones comparativas bajo una arquitectura limpia y desacoplada (**Modelo - Vista - Controlador**).
+Aplicación en **Python** que genera variables aleatorias uniformes y exponenciales, y las compara con sus modelos teóricos.
+
+**Propósito:** generar 10000 números U(0,1) y transformarlos en una distribución exponencial.
+
+**Problema que resuelve:** permite simular tiempos de espera entre eventos independientes con distintas tasas de ocurrencia (λ).
+
+$$
+X = -\frac{\ln(1-U)}{\lambda}
+$$
 
 ---
 
 ## 2. Tecnologías utilizadas
-* **Lenguaje:** Python 3.14
-* **Arquitectura:** Patrón de diseño Modelo - Vista - Controlador (MVC)
-* **Librerías principales:**
-  * `NumPy`: Generación vectorizada de números pseudoaleatorios y evaluación de funciones matemáticas ($F^{-1}(U) = -\frac{\ln(1-U)}{\lambda}$).
-  * `Pandas`: Estructuración y formateo de tablas comparativas entre estadísticas experimentales y teóricas.
-  * `Matplotlib`: Generación de histogramas empíricos y curvas de densidad de probabilidad teórica.
-* **Entorno de desarrollo:** Visual Studio Code (VS Code).
+
+| Tecnología | Uso |
+| --- | --- |
+| **Python 3** | Lenguaje principal |
+| **NumPy** | Generación de números y cálculos |
+| **Pandas** | Tabla comparativa |
+| **Matplotlib** | Gráficas |
+| **MVC** | Patrón de arquitectura |
+
+No usa base de datos, servicios externos ni credenciales.
 
 ---
 
 ## 3. Instalación
-Sigue estos pasos para preparar el entorno en **Visual Studio Code**:
 
-1. **Clonar o descargar el proyecto** y abrir la carpeta raíz (`Practica_N.8`) en VS Code (`Archivo > Abrir carpeta...`).
-2. **Abrir la terminal integrada** (`Ctrl + ñ` en Windows/Linux o `Cmd + J` en macOS).
-3. **Instalar las dependencias** necesarias ejecutando:
-   ```bash
-   pip install -r requirements.txt
-   ```
-   *(Si tienes múltiples versiones de Python instaladas en Windows, asegúrate de instalarlas en el intérprete activo)*:
-   ```powershell
-   python -m pip install numpy pandas matplotlib
-   ```
+Desde la carpeta del proyecto:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate      # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
 
 ---
 
 ## 4. Uso
-Para iniciar la simulación completa, ejecuta el punto de entrada principal desde la terminal en la raíz del proyecto:
 
 ```bash
 python main.py
 ```
 
-### Flujo de ejecución esperado:
-1. **Distribución Uniforme $U(0,1)$:** Imprime en consola la media y varianza de $10,000$ datos y despliega su histograma. *(Cierra la ventana del gráfico para continuar).*
-2. **Transformada Inversa ($\lambda = 0.5$):** Muestra los primeros 10 valores generados de la variable exponencial $X$.
-3. **Comparación Empírica vs. Teórica:** Despliega una gráfica superponiendo el histograma experimental con la curva teórica $f(x) = \lambda e^{-\lambda x}$. *(Cierra la ventana para continuar).*
-4. **Análisis Multi-Tasa ($\lambda \in \{0.5, 1.0, 2.0\}$):** Imprime una tabla comparativa con los errores porcentuales de media y varianza, y muestra una gráfica final comparando las tres distribuciones.
+El programa sigue este orden. Cierra cada gráfica para continuar.
+
+1. Muestra la media, la varianza y el histograma de U(0,1).
+2. Muestra los primeros 10 valores exponenciales con λ = 0.5.
+3. Compara el histograma con la densidad teórica.
+4. Muestra la tabla de errores para λ = 0.5, 1.0 y 2.0.
+5. Grafica las tres distribuciones.
 
 ---
 
 ## 5. Configuración
-El proyecto funciona sin necesidad de variables de entorno externas. Sin embargo, puedes ajustar los parámetros de simulación directamente en los siguientes archivos si deseas realizar pruebas adicionales:
-* **Tamaño de muestra ($N$) y semilla aleatoria:** Configurables en `modelo/simulacion_modelo.py` dentro del método `generar_uniformes(n=10000, semilla=42)`.
-* **Tasas de ocurrencia ($\lambda$):** Configurables en `controlador/simulacion_controlador.py` dentro de la lista `tasas_lambda = [0.5, 1.0, 2.0]`.
+
+| Parámetro | Valor | Dónde cambiarlo |
+| --- | --- | --- |
+| Tamaño de muestra | 10000 | `simulacion_controlador.py` |
+| Semilla | 42 | `generar_uniformes` en `simulacion_modelo.py` |
+| Tasa base | 0.5 | `lambda_base` en el controlador |
+| Tasas comparadas | 0.5, 1.0, 2.0 | `tasas_lambda` en el controlador |
+
+No se requieren variables de entorno.
 
 ---
 
 ## 6. Estructura del proyecto
-El código está organizado bajo el patrón **MVC** para separar la lógica matemática de la presentación visual:
 
 ```text
 Practica_N.8/
-│
 ├── modelo/
-│   ├── __init__.py               # Inicializador del paquete modelo
-│   └── simulacion_modelo.py      # Lógica matemática: generación U(0,1), transformada inversa y cálculos estadísticos
-│
+│   ├── __init__.py
+│   └── simulacion_modelo.py       # Cálculos matemáticos y estadísticos
 ├── vista/
-│   ├── __init__.py               # Inicializador del paquete vista
-│   └── simulacion_vista.py       # Interfaz de salida: impresión de tablas con Pandas y gráficos con Matplotlib
-│
+│   ├── __init__.py
+│   └── simulacion_vista.py        # Consola y gráficas
 ├── controlador/
-│   ├── __init__.py               # Inicializador del paquete controlador
-│   └── simulacion_controlador.py # Orquestador: conecta el Modelo con la Vista siguiendo los 5 algoritmos de la guía
-│
-├── main.py                       # Punto de entrada principal para ejecutar la aplicación
-├── requirements.txt              # Lista de dependencias del proyecto
-└── README.md                     # Documentación general del proyecto
+│   ├── __init__.py
+│   └── simulacion_controlador.py  # Coordina modelo y vista
+├── main.py                        # Punto de entrada
+├── requirements.txt               # Dependencias
+└── README.md
 ```
 
 ---
 
 ## 7. Información adicional
-* **Funcionalidades clave:**
-  * Validación estricta de parámetros ($\lambda > 0$).
-  * Uso de *Números Aleatorios Comunes* (reutilización del mismo vector $U$ para evaluar distintos valores de $\lambda$ y reducir varianza).
-  * Normalización automática de histogramas (`density=True`) para comparación directa con funciones de densidad de probabilidad (PDF).
-* **Contexto académico:**
-  * **Institución:** Universidad Nacional de Loja (UNL) - FEIRNNR.
-  * **Asignatura:** Simulación (5to Ciclo - Unidad 2).
-  * **Docente:** Ing. José O. Guamán Q.
-* **Licencia:** Uso educativo y académico.
+
+### Funcionalidades
+
+* Generación de variables uniformes y exponenciales.
+* Validación de que λ sea mayor que cero.
+* Comparación entre valores experimentales y teóricos.
+* Gráficas de las distribuciones.
+
+### Capturas
+
+![Distribución uniforme](capturas/uniforme.png)
+
+![Comparación empírica y teórica](capturas/comparacion_teorica.png)
+
+![Comparación de tasas](capturas/comparacion_lambdas.png)
+
+### API interna
+
+El proyecto no expone una API web. Sus métodos principales son:
+
+| Método | Función |
+| --- | --- |
+| `generar_uniformes` | Genera la muestra U(0,1) |
+| `aplicar_transformada_inversa` | Obtiene la muestra exponencial |
+| `calcular_densidad_teorica` | Calcula la densidad teórica |
+| `comparar_estadisticas` | Calcula media, varianza y errores |
+
+### Resultados (semilla 42)
+
+La muestra uniforme tiene una media de 0.4942 (teórica: 0.5000) y una varianza de 0.0827 (teórica: 0.0833).
+
+| λ | Media teórica | Media experimental | Error media | Varianza teórica | Varianza experimental | Error varianza |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.5 | 2.0000 | 1.9550 | 2.25 % | 4.0000 | 3.7979 | 5.05 % |
+| 1.0 | 1.0000 | 0.9775 | 2.25 % | 1.0000 | 0.9495 | 5.05 % |
+| 2.0 | 0.5000 | 0.4887 | 2.25 % | 0.2500 | 0.2374 | 5.05 % |
+
+### Interpretación
+
+* Al aumentar λ, disminuyen la media y la varianza, y los valores se concentran cerca de cero.
+* Los errores porcentuales son iguales para las tres tasas porque se reutiliza la misma muestra U, y λ solo cambia la escala de los valores.
+
+### Contribuciones
+
+1. Haz un fork del repositorio.
+2. Crea una rama `feature/nombre-del-cambio`.
+3. Envía un Pull Request a `main`.
+
+### Licencia
+
+Uso educativo y académico. No tiene una licencia de código abierto definida.
+
+### Enlaces relacionados
+
+* [Documentación de NumPy](https://numpy.org/doc/)
+* [Documentación de Pandas](https://pandas.pydata.org/docs/)
+* [Documentación de Matplotlib](https://matplotlib.org/stable/)
+
+### Declaración de uso de Inteligencia Artificial
+
+Se utilizó Inteligencia Artificial **únicamente para cosas puntuales**, como apoyo para aclarar dudas sobre la Transformada Inversa, consultar sintaxis y ayuda en la redaccion de la documentación. El trabajo fue revisado por mi persona.
