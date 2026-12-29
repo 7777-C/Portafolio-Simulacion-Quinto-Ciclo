@@ -180,16 +180,6 @@ El proyecto no expone una API web. Sus métodos principales son:
 * En la ejecución registrada, Java fue más lento con 1000 puntos y más rápido en los demás tamaños.
 * Los tiempos dependen del equipo y cambian entre ejecuciones.
 
-### Contribuciones
-
-1. Haz un fork del repositorio.
-2. Crea una rama `feature/nombre-del-cambio`.
-3. Envía un Pull Request a `main`.
-
-### Licencia
-
-Proyecto académico de uso educativo. No tiene una licencia de código abierto definida.
-
 ### Enlaces relacionados
 
 * [Documentación de Python](https://docs.python.org/3/)
