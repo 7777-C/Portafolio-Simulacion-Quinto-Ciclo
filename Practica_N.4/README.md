@@ -107,10 +107,6 @@ Practica_N.4/
 * Visualización de cada paso en consola.
 * Exportación de resultados a CSV.
 
-### Capturas
-
-![Salida en consola](captura_consola.png)
-
 ### API interna
 
 El proyecto no expone una API web. Sus métodos principales son:
