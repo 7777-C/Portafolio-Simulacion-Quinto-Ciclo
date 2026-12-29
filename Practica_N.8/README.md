@@ -134,16 +134,6 @@ La muestra uniforme tiene una media de 0.4942 (teórica: 0.5000) y una varianza 
 * Al aumentar λ, disminuyen la media y la varianza, y los valores se concentran cerca de cero.
 * Los errores porcentuales son iguales para las tres tasas porque se reutiliza la misma muestra U, y λ solo cambia la escala de los valores.
 
-### Contribuciones
-
-1. Haz un fork del repositorio.
-2. Crea una rama `feature/nombre-del-cambio`.
-3. Envía un Pull Request a `main`.
-
-### Licencia
-
-Uso educativo y académico. No tiene una licencia de código abierto definida.
-
 ### Enlaces relacionados
 
 * [Documentación de NumPy](https://numpy.org/doc/)
