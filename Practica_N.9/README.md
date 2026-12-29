@@ -143,16 +143,6 @@ La diferencia se expresa en puntos porcentuales.
 * Al pasar de M = 2 a M = 3 aumenta la proporción de rechazos.
 * Una muestra mayor no garantiza una diferencia menor en una ejecución particular.
 
-### Contribuciones
-
-1. Haz un fork del repositorio.
-2. Crea una rama `feature/nombre-del-cambio`.
-3. Envía un Pull Request a `main`.
-
-### Licencia
-
-Uso educativo y académico. No tiene una licencia de código abierto definida.
-
 ### Enlaces relacionados
 
 * [Documentación de NumPy](https://numpy.org/doc/)
