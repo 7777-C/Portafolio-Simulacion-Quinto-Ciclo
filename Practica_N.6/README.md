@@ -177,16 +177,6 @@ El proyecto no expone una API web. Sus funciones principales son:
 * Superar las pruebas de uniformidad **no garantiza que un generador sea bueno**. RANDU tiene una fuerte correlación entre valores consecutivos y PeriodoCorto repite su secuencia cada 2048 números.
 * Python y Java obtienen las mismas estimaciones de π. En las ejecuciones guardadas, Java fue más rápido.
 
-### Contribuciones
-
-1. Haz un fork del repositorio.
-2. Crea una rama `feature/nombre-del-cambio`.
-3. Envía un Pull Request a `main`.
-
-### Licencia
-
-Proyecto con fines académicos. No tiene una licencia de código abierto definida.
-
 ### Enlaces relacionados
 
 * [Documentación de Python](https://docs.python.org/3/)
