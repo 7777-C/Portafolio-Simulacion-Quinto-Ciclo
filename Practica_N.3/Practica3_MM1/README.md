@@ -175,25 +175,6 @@ El programa muestra en consola la tabla comparativa y genera `graficas_mm1.png` 
 
 Se emplearon herramientas de inteligencia artificial generativa como apoyo para la revisión de código, depuración de errores sintácticos y optimización de documentación. Todo el diseño, lógica del sistema, validación de resultados y decisiones finales fueron realizados de manera autónoma e independiente por los autores.
 
-### 9.1 Explicación de conceptos
-
-* **Richard (modelo teórico):** "Explícame las fórmulas del modelo M/M/1 y cómo se calculan L, Lq, W y Wq."
-* **Santiago (simulación):** "Dame un ejemplo básico de simulación M/M/1 con SimPy usando simpy.Resource."
-* **Mark (patrón de diseño):** "Explícame el patrón Factory Method con un ejemplo simple en Python y cómo aplicarlo en MVC."
-
-### 9.2 Solución de errores
-
-* **Santiago (SimPy):** "Me sale este error en SimPy: 'TypeError: 'generator' object is not callable'. ¿Cómo lo soluciono?"
-* **Martina (Matplotlib):** "Mi gráfica de matplotlib no se muestra, solo sale el mensaje 'Figure size 640x480 with 0 Axes'. ¿Qué está mal?"
-* **Mark (importaciones):** "Me sale 'ModuleNotFoundError: No module named controller'. Estoy corriendo main.py desde la raíz del proyecto. ¿Cómo lo arreglo?"
-* **Mark (controlador):** "Mi bucle while en el controlador no termina cuando el usuario elige 0. ¿Por qué pasa?"
-
-### 9.3 Sintaxis de librerías
-
-* **Santiago (SimPy):** "¿Cuál es la diferencia entre simpy.Resource y simpy.Store en SimPy?"
-* **Martina (Matplotlib):** "Cómo graficar una lista de números con matplotlib y cómo formatear una tabla en consola en Python."
-* **Martina (formato de tablas):** "Cómo usar '{:<20}'.format() para alinear texto a la izquierda en Python."
-
 ---
 
 ## 10. Referencias
