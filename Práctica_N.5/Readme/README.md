@@ -129,10 +129,6 @@ Practica_N.5/
 * Exportación a CSV (Java).
 * Gráfica de la secuencia (Python).
 
-### Capturas
-
-![Secuencia generada por el LCG](lcg_project_python/grafica_lcg.png)
-
 ### API interna
 
 El proyecto no expone una API web. Sus métodos principales son:
